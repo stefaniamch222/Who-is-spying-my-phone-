@@ -1,0 +1,33 @@
+# Android Network Audit Tool
+
+A procedural guide and script set for analyzing active network connections and identifying potential suspicious activity on Android devices using Kali Linux.
+
+## About This Project
+This project was developed as part of an academic laboratory course in Computer Science. It focuses on mobile security forensics, specifically targeting network traffic analysis and process identification on Android environments (version 11+) using Kali Linux tools. The methodology follows a structured approach to detecting unauthorized socket activity and potential Command & Control (C2) patterns.
+
+## ⚠️ Disclaimer
+*This project is intended strictly for educational and cybersecurity research purposes. Use this tool only on devices you own. The author assumes no responsibility for any misuse of this information.*
+
+## Description
+This project provides a workflow to monitor network traffic and running processes on an Android device (version 11+) using the Android Debug Bridge (ADB). It helps identify suspicious "ESTABLISHED" connections and listening ports that may indicate unauthorized activity.
+
+
+
+## Requirements
+- **OS:** Kali Linux (or any Linux distribution with ADB installed).
+- **Android Device:** Version 11 or higher.
+- **Developer Options:** USB Debugging enabled.
+- **Permissions:** Root access is recommended for full visibility into process IDs (`netstat -p`).
+
+## Methodology
+The audit process is divided into three logical phases:
+1. **Environment Setup:** Establishing a secure bridge between the host and the Android target via ADB.
+2. **Traffic Inspection:** Identifying active sockets and analyzing current network state using `netstat`.
+3. **Forensic Identification:** Mapping specific ports and connections back to system processes (PIDs) to distinguish between legitimate system services and potential rogue connections.
+
+## Setup
+Install the necessary packages on your Kali Linux system:
+
+```bash
+sudo apt update
+sudo apt install adb netcat-traditional

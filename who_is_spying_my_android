@@ -1,0 +1,75 @@
+# ==============================================================================
+# ANDROID NETWORK AUDIT PROCEDURE (v. 11)
+# ==============================================================================
+
+# PREPARATION (Perform on the Android device)
+# 1. Disable any active VPNs to prevent false positives in traffic monitoring.
+# 2. Enable Developer Options: Settings > About Phone > Tap "Build Number" 7 times.
+# 3. Enable USB Debugging in: Settings > Developer Options.
+# 4. Connect via USB and authorize the Kali Linux RSA fingerprint on the device.
+
+# SHELL 1 (Kali Linux - Monitoring)
+# ------------------------------------------------------------------------------
+# Install ADB (if not present): sudo apt install adb
+# Verify connection: adb devices
+
+# View system logs in real-time (useful for network event tracking)
+adb logcat
+
+# Enter the internal shell of the Android device
+adb shell
+
+# View active network interfaces (wlan0, lo, etc.)
+ifconfig
+
+# Note: Copy the local IP (e.g., 192.168.x.x) associated with the active interface.
+# Alternative: Visit https://whatismyipaddress.com from the device browser for Public IP.
+
+# List current connections (active sockets)
+netstat
+
+# List all TCP ports in detail (Listening and Established)
+netstat -at
+
+# SHELL 2 (Kali Linux - Analysis/Probing)
+# ------------------------------------------------------------------------------
+# Open Metasploit Framework for port scanning and interaction
+msfconsole 
+
+# Initial connection to verify target IP reachability
+connect <DEVICE_IP>
+
+# Analyzing open ports:
+# Look for lines with "LISTEN" status. 
+# Note: Ignore 0.0.0.0 (global interface) and IPv6 addresses (::)
+# Active connections are those with "ESTABLISHED" status.
+
+# Attempt to connect to the specific chosen port
+connect <DEVICE_IP> <CHOSEN_PORT>
+
+# SHELL 1
+# ------------------------------------------------------------------------------
+# Check if the Metasploit connection appears in the list
+netstat -at
+
+# SHELL 2
+# ------------------------------------------------------------------------------
+# Exit Metasploit
+exit
+
+# Using Netcat (nc) to test port persistence/response
+# If the port is closed, you will receive a timeout message
+nc -zv <DEVICE_IP> <CHOSEN_PORT>
+
+# SHELL 1
+# ------------------------------------------------------------------------------
+# Final monitoring of port closure status
+netstat -at
+
+# Forensic process analysis (requires root access on the device)
+# -n: numeric, -p: show PID/program name, -e: extended user info
+netstat -atnp    # Shows status, ports, PID, and program
+netstat -atnpex  # Shows extended details and process owner (user)
+
+# Final check of listening ports
+netstat -at
